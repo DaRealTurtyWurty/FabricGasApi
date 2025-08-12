@@ -1,0 +1,33 @@
+{
+	"schemaVersion": 1,
+	"id": "gasapi",
+	"version": "${version}",
+	"name": "GasApi",
+	"description": "",
+	"authors": [],
+	"contact": {},
+	"license": "LGPL-3.0",
+	"icon": "assets/gasapi/icon.png",
+	"environment": "*",
+	"entrypoints": {
+		"client": [
+			"dev.turtywurty.gasapi.GasApiClient"
+		],
+		"main": [
+			"dev.turtywurty.gasapi.GasApi"
+		]
+	},
+	"mixins": [
+		"gasapi.mixins.json",
+		{
+			"config": "gasapi.client.mixins.json",
+			"environment": "client"
+		}
+	],
+	"depends": {
+		"fabricloader": ">=${loader_version}",
+		"java": ">=21",
+		"fabric": "*",
+		"minecraft": "~1.21-"
+	}
+}
