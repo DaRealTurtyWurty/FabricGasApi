@@ -5,6 +5,8 @@ import net.fabricmc.fabric.api.transfer.v1.storage.StoragePreconditions;
 import net.fabricmc.fabric.api.transfer.v1.storage.base.SingleVariantStorage;
 import net.minecraft.nbt.NbtCompound;
 import net.minecraft.registry.RegistryWrapper;
+import net.minecraft.storage.ReadView;
+import net.minecraft.storage.WriteView;
 
 import java.util.Objects;
 
@@ -31,11 +33,11 @@ public abstract class SingleGasStorage extends SingleVariantStorage<GasVariant> 
         return GasVariant.blank();
     }
 
-    public void readNbt(NbtCompound nbt, RegistryWrapper.WrapperLookup wrapperLookup) {
-        SingleVariantStorage.readNbt(this, GasVariant.CODEC, GasVariant::blank, nbt, wrapperLookup);
+    public void reaData(ReadView view) {
+        SingleVariantStorage.readData(this, GasVariant.CODEC, GasVariant::blank, view);
     }
 
-    public void writeNbt(NbtCompound nbt, RegistryWrapper.WrapperLookup wrapperLookup) {
-        SingleVariantStorage.writeNbt(this, GasVariant.CODEC, nbt, wrapperLookup);
+    public void writeData(WriteView view) {
+        SingleVariantStorage.writeData(this, GasVariant.CODEC, view);
     }
 }
