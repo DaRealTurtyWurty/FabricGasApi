@@ -4,6 +4,8 @@ import dev.turtywurty.gasapi.GasApi;
 import dev.turtywurty.gasapi.api.Gas;
 import dev.turtywurty.gasapi.api.GasVariant;
 import net.minecraft.component.ComponentChanges;
+import net.minecraft.component.ComponentMap;
+import net.minecraft.component.MergedComponentMap;
 import net.minecraft.registry.entry.RegistryEntry;
 
 import java.util.Objects;
@@ -24,11 +26,13 @@ public final class GasVariantImpl implements GasVariant {
 
     private final Gas gas;
     private final ComponentChanges components;
+    private final ComponentMap componentMap;
     private final int hashCode;
 
     private GasVariantImpl(Gas gas, ComponentChanges components) {
         this.gas = gas;
         this.components = components;
+        this.componentMap = components == ComponentChanges.EMPTY ? ComponentMap.EMPTY : MergedComponentMap.create(ComponentMap.EMPTY, components);
         this.hashCode = Objects.hash(gas, components);
     }
 
@@ -45,6 +49,11 @@ public final class GasVariantImpl implements GasVariant {
     @Override
     public ComponentChanges getComponents() {
         return this.components;
+    }
+
+    @Override
+    public ComponentMap getComponentMap() {
+        return this.componentMap;
     }
 
     @Override
