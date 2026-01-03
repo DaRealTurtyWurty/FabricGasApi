@@ -7,7 +7,7 @@ import net.fabricmc.fabric.api.transfer.v1.storage.StoragePreconditions;
 import net.fabricmc.fabric.api.transfer.v1.storage.base.ExtractionOnlyStorage;
 import net.fabricmc.fabric.api.transfer.v1.storage.base.SingleSlotStorage;
 import net.fabricmc.fabric.api.transfer.v1.transaction.TransactionContext;
-import net.minecraft.item.Item;
+import net.minecraft.world.item.Item;
 
 import java.util.function.Function;
 
@@ -19,7 +19,7 @@ public class FullItemGasStorage implements ExtractionOnlyStorage<GasVariant>, Si
     private final long containedAmount;
 
     public FullItemGasStorage(ContainerItemContext context, Item fullItem, GasVariant containedGas, long containedAmount) {
-        this(context, fullVariant -> ItemVariant.of(fullItem, fullVariant.getComponents()), containedGas, containedAmount);
+        this(context, fullVariant -> ItemVariant.of(fullItem, fullVariant.getComponentsPatch()), containedGas, containedAmount);
     }
 
     public FullItemGasStorage(ContainerItemContext context, Function<ItemVariant, ItemVariant> fullToEmptyMapping, GasVariant containedGas, long containedAmount) {

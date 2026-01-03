@@ -9,7 +9,7 @@ import net.fabricmc.fabric.api.transfer.v1.storage.StorageView;
 import net.fabricmc.fabric.api.transfer.v1.storage.base.BlankVariantView;
 import net.fabricmc.fabric.api.transfer.v1.storage.base.InsertionOnlyStorage;
 import net.fabricmc.fabric.api.transfer.v1.transaction.TransactionContext;
-import net.minecraft.item.Item;
+import net.minecraft.world.item.Item;
 import org.jetbrains.annotations.NotNull;
 
 import java.util.Iterator;
@@ -25,7 +25,7 @@ public class EmptyItemGasStorage implements InsertionOnlyStorage<GasVariant> {
     private final List<StorageView<GasVariant>> blankView;
 
     public EmptyItemGasStorage(ContainerItemContext context, Item fullItem, Gas insertableGas, long insertableAmount) {
-        this(context, emptyVariant -> ItemVariant.of(fullItem, emptyVariant.getComponents()), insertableGas, insertableAmount);
+        this(context, emptyVariant -> ItemVariant.of(fullItem, emptyVariant.getComponentsPatch()), insertableGas, insertableAmount);
     }
 
     public EmptyItemGasStorage(ContainerItemContext context, Function<ItemVariant, ItemVariant> emptyToFullMapping, Gas insertableGas, long insertableAmount) {

@@ -1,7 +1,7 @@
 package dev.turtywurty.gasapi.api;
 
-import net.minecraft.text.Text;
+import net.minecraft.network.chat.Component;
 
 public interface GasVariantAttributeHandler {
-    Text getName(GasVariant gasVariant);
+    Component getName(GasVariant gasVariant);
 }

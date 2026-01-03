@@ -7,32 +7,32 @@ import net.fabricmc.fabric.api.transfer.v1.storage.Storage;
 import net.fabricmc.fabric.api.transfer.v1.storage.StorageView;
 import net.fabricmc.fabric.api.transfer.v1.transaction.Transaction;
 import net.fabricmc.fabric.impl.transfer.DebugMessages;
-import net.minecraft.entity.player.PlayerEntity;
-import net.minecraft.item.Item;
-import net.minecraft.util.Hand;
-import net.minecraft.util.crash.CrashException;
-import net.minecraft.util.crash.CrashReport;
+import net.minecraft.world.entity.player.Player;
+import net.minecraft.world.item.Item;
+import net.minecraft.world.InteractionHand;
+import net.minecraft.ReportedException;
+import net.minecraft.CrashReport;
 
 import java.util.Objects;
 
 public class GasStorageUtil {
-    public static boolean interactWithGasStorage(Storage<GasVariant> storage, PlayerEntity player, Hand hand) {
+    public static boolean interactWithGasStorage(Storage<GasVariant> storage, Player player, InteractionHand hand) {
         Storage<GasVariant> handStorage = ContainerItemContext.forPlayerInteraction(player, hand).find(GasStorage.ITEM);
         if (handStorage == null)
             return false;
 
-        Item handItem = player.getStackInHand(hand).getItem();
+        Item handItem = player.getItemInHand(hand).getItem();
 
         try {
             return move(storage, handStorage) || move(handStorage, storage);
         } catch (Exception e) {
-            CrashReport report = CrashReport.create(e, "Interacting with gas storage");
-            report.addElement("Interaction details")
-                    .add("Player", () -> DebugMessages.forPlayer(player))
-                    .add("Hand", hand)
-                    .add("Hand item", handItem::toString)
-                    .add("Gas storage", () -> Objects.toString(storage, null));
-            throw new CrashException(report);
+            CrashReport report = CrashReport.forThrowable(e, "Interacting with gas storage");
+            report.addCategory("Interaction details")
+                    .setDetail("Player", () -> DebugMessages.forPlayer(player))
+                    .setDetail("Hand", hand)
+                    .setDetail("Hand item", handItem::toString)
+                    .setDetail("Gas storage", () -> Objects.toString(storage, null));
+            throw new ReportedException(report);
         }
     }
 

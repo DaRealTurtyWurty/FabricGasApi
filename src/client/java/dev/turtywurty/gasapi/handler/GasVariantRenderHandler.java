@@ -1,18 +1,18 @@
 package dev.turtywurty.gasapi.handler;
 
 import dev.turtywurty.gasapi.api.GasVariant;
-import net.minecraft.item.tooltip.TooltipType;
-import net.minecraft.text.Text;
-import net.minecraft.util.math.BlockPos;
-import net.minecraft.world.BlockRenderView;
+import net.minecraft.world.item.TooltipFlag;
+import net.minecraft.network.chat.Component;
+import net.minecraft.core.BlockPos;
+import net.minecraft.world.level.BlockAndTintGetter;
 import org.jetbrains.annotations.Nullable;
 
 import java.util.List;
 
 public interface GasVariantRenderHandler {
-    default void appendTooltip(GasVariant variant, List<Text> tooltip, TooltipType tooltipType) {}
+    default void appendTooltip(GasVariant variant, List<Component> tooltip, TooltipFlag tooltipType) {}
 
-    default int getColor(GasVariant variant, @Nullable BlockRenderView view, @Nullable BlockPos pos) {
+    default int getColor(GasVariant variant, @Nullable BlockAndTintGetter view, @Nullable BlockPos pos) {
         GasRenderHandler handler = GasRenderHandlerRegistry.get(variant.getGas());
         return handler != null ? handler.getColor(view, pos) | 255 << 24 : -1;
     }

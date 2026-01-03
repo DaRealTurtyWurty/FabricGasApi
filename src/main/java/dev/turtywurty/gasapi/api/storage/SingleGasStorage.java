@@ -3,8 +3,8 @@ package dev.turtywurty.gasapi.api.storage;
 import dev.turtywurty.gasapi.api.GasVariant;
 import net.fabricmc.fabric.api.transfer.v1.storage.StoragePreconditions;
 import net.fabricmc.fabric.api.transfer.v1.storage.base.SingleVariantStorage;
-import net.minecraft.storage.ReadView;
-import net.minecraft.storage.WriteView;
+import net.minecraft.world.level.storage.ValueInput;
+import net.minecraft.world.level.storage.ValueOutput;
 
 import java.util.Objects;
 
@@ -31,11 +31,11 @@ public abstract class SingleGasStorage extends SingleVariantStorage<GasVariant> 
         return GasVariant.blank();
     }
 
-    public void readData(ReadView view) {
-        SingleVariantStorage.readData(this, GasVariant.CODEC, GasVariant::blank, view);
+    public void readData(ValueInput view) {
+        SingleVariantStorage.readValue(this, GasVariant.CODEC, GasVariant::blank, view);
     }
 
-    public void writeData(WriteView view) {
-        SingleVariantStorage.writeData(this, GasVariant.CODEC, view);
+    public void writeData(ValueOutput view) {
+        SingleVariantStorage.writeValue(this, GasVariant.CODEC, view);
     }
 }

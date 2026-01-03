@@ -14,8 +14,7 @@ public final class GasRenderHandlerRegistry {
     }
 
     public static void register(Gas gas, GasRenderHandler handler) {
-        if(HANDLERS.putIfAbsent(gas, handler) != null) {
+        if (HANDLERS.putIfAbsent(gas, handler) != null)
             throw new IllegalStateException("Duplicate handler for gas: " + gas);
-        }
     }
 }

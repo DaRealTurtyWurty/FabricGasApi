@@ -1,7 +1,7 @@
 package dev.turtywurty.gasapi.handler;
 
-import net.minecraft.util.math.BlockPos;
-import net.minecraft.world.BlockRenderView;
+import net.minecraft.core.BlockPos;
+import net.minecraft.world.level.BlockAndTintGetter;
 import org.jetbrains.annotations.Nullable;
 
 public class SimpleGasRenderHandler implements GasRenderHandler {
@@ -12,7 +12,7 @@ public class SimpleGasRenderHandler implements GasRenderHandler {
     }
 
     @Override
-    public int getColor(@Nullable BlockRenderView view, @Nullable BlockPos pos) {
+    public int getColor(@Nullable BlockAndTintGetter view, @Nullable BlockPos pos) {
         return color;
     }
 }

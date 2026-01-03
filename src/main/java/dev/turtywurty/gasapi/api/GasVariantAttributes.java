@@ -2,21 +2,21 @@ package dev.turtywurty.gasapi.api;
 
 import dev.turtywurty.gasapi.GasApi;
 import net.fabricmc.fabric.api.lookup.v1.custom.ApiProviderMap;
-import net.minecraft.registry.entry.RegistryEntry;
-import net.minecraft.text.Text;
-import net.minecraft.util.Identifier;
+import net.minecraft.core.Holder;
+import net.minecraft.network.chat.Component;
+import net.minecraft.resources.Identifier;
 import org.jetbrains.annotations.Nullable;
 
 public final class GasVariantAttributes {
     private static final ApiProviderMap<Gas, GasVariantAttributeHandler> HANDLERS = ApiProviderMap.create();
     private static final GasVariantAttributeHandler DEFAULT_HANDLER = gasVariant -> {
-        RegistryEntry<Gas> registryEntry = gasVariant.getRegistryEntry();
-        if (registryEntry.getKey().isPresent()) {
-            Identifier id = registryEntry.getKey().get().getValue();
-            return Text.translatable("gas." + id.getNamespace() + "." + id.getPath());
+        Holder<Gas> registryEntry = gasVariant.getRegistryEntry();
+        if (registryEntry.unwrapKey().isPresent()) {
+            Identifier id = registryEntry.unwrapKey().get().identifier();
+            return Component.translatable("gas." + id.getNamespace() + "." + id.getPath());
         }
 
-        return Text.translatable("gas." + GasApi.MOD_ID + ".unknown");
+        return Component.translatable("gas." + GasApi.MOD_ID + ".unknown");
     };
 
     public static void register(Gas gas, GasVariantAttributeHandler handler) {
@@ -35,7 +35,7 @@ public final class GasVariantAttributes {
         return handler == null ? DEFAULT_HANDLER : handler;
     }
 
-    public static Text getName(GasVariant gasVariant) {
+    public static Component getName(GasVariant gasVariant) {
         return getHandlerOrDefault(gasVariant.getGas()).getName(gasVariant);
     }
 }
